@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OncoFollow | Oncology Follow-Up Platform",
+  title: "A Mobile App For Oncology Patients",
   description:
-    "A graduation project presenting a patient mobile app, doctor dashboard, ML-based risk analysis, and RAG-powered assistant for oncology follow-up.",
+    "A graduation project about an oncology patient mobile app with an LLM chatbot, RAG architecture, and machine-learning-supported risk context.",
 };
 
 export default function RootLayout({

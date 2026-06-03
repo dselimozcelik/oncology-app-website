@@ -8,11 +8,9 @@ import {
   HeartPulse,
   MessageCircle,
   Microscope,
-  Monitor,
   Phone,
-  Stethoscope,
-  TrendingUp,
-  Users,
+  Search,
+  Sparkles,
 } from "lucide-react";
 
 const metrics = [
@@ -22,97 +20,99 @@ const metrics = [
   { value: "93.8%", label: "combined sensitivity" },
 ];
 
-const platformModules = [
-  {
-    icon: Monitor,
-    eyebrow: "Clinician workspace",
-    title: "Doctor Dashboard",
-    text: "Create surveys, assign follow-up periods, review submissions, and scan patient-level trend changes from one operational surface.",
-  },
+const motivationPoints = [
+  "Oncology patients spend most of the follow-up period outside the hospital.",
+  "Daily symptoms, nutrition, sleep, activity, and well-being can change before the next visit.",
+  "Manual survey collection makes patient-reported outcomes hard to store, compare, and reuse.",
+  "Patients need a supportive mobile experience, while clinicians need structured context.",
+];
+
+const projectParts = [
   {
     icon: Phone,
-    eyebrow: "Daily check-ins",
-    title: "Patient Mobile App",
-    text: "Patients report symptoms, habits, activity, sleep, and assigned outcomes without waiting for the next hospital visit.",
-  },
-  {
-    icon: BarChart3,
-    eyebrow: "Sensitivity first",
-    title: "ML Risk Layer",
-    text: "Routine CBC and biochemistry values become model-ready features for risk-oriented monitoring and validation views.",
+    eyebrow: "Primary product",
+    title: "Mobile app for patients",
+    text: "Patients use the app to complete assigned surveys, record daily health data, and ask oncology-related questions through the assistant.",
   },
   {
     icon: MessageCircle,
-    eyebrow: "Grounded guidance",
-    title: "RAG Assistant",
-    text: "Retrieved medical context, project knowledge, and risk signals are composed into safer informational responses.",
+    eyebrow: "Main contribution",
+    title: "LLM chatbot",
+    text: "The chatbot is the central interaction layer. It receives patient or doctor questions and produces contextual answers using retrieval and model signals.",
+  },
+  {
+    icon: Search,
+    eyebrow: "Grounding mechanism",
+    title: "RAG pipeline",
+    text: "The system retrieves relevant medical/project knowledge and similar context before constructing the prompt sent to the LLM.",
+  },
+  {
+    icon: BarChart3,
+    eyebrow: "ML support",
+    title: "Risk signal layer",
+    text: "Routine CBC and biochemistry markers are processed by a machine learning model and used as additional context for the assistant.",
   },
 ];
 
-const careSignals = [
-  "Most oncology follow-up data is still captured only during visits.",
-  "Patient-reported outcomes are hard to compare when collected manually.",
-  "Sleep, nutrition, symptoms, and well-being need continuity.",
-  "Clinicians need dense summaries, not another disconnected spreadsheet.",
-];
-
-const workflow = [
-  { label: "Assign", text: "Doctor creates a survey and follow-up period." },
-  { label: "Report", text: "Patient completes daily and assigned forms." },
-  { label: "Store", text: "Responses are centralized for review." },
-  { label: "Analyze", text: "ML and longitudinal views highlight context." },
-  { label: "Support", text: "RAG assistant answers with retrieved evidence." },
+const chatbotFlow = [
+  { label: "Input", text: "Patient question, survey answers, symptoms, and available lab values enter the mobile app." },
+  { label: "Retrieve", text: "RAG searches medical knowledge, project documents, and relevant stored patient context." },
+  { label: "Predict", text: "The ML model produces sensitivity-first risk signals from routine laboratory markers." },
+  { label: "Augment", text: "Retrieved chunks and ML outputs are added to the user question as structured context." },
+  { label: "Respond", text: "The LLM generates a grounded, supportive chatbot answer for the mobile app." },
 ];
 
 const modelFacts = [
-  "Logistic Regression selected with AUC-ROC = 0.729.",
-  "Decision threshold adjusted to 0.421 to prioritize sensitivity.",
+  "Logistic Regression was selected with AUC-ROC = 0.729.",
+  "The decision threshold was adjusted to 0.421 to prioritize sensitivity.",
   "BIA validation reached 96.6% sensitivity (225 / 233).",
   "Kolon Registry validation reached 88.7% sensitivity (110 / 124).",
-  "False negatives were treated as the higher clinical risk.",
+  "The model output is not a diagnosis; it is used as contextual support for the chatbot.",
 ];
 
-const assistantSteps = [
-  "Question from doctor or patient",
-  "Retrieval from verified project and medical knowledge",
-  "ML risk score and trend context added when available",
-  "LLM reasoning produces an informational response",
-  "Clinical judgment remains the final decision layer",
+const ragSteps = [
+  "Collect medical literature, clinical notes, project documentation, survey data, and lab-based ML outputs.",
+  "Pre-process and chunk text so relevant knowledge can be retrieved in smaller units.",
+  "Create embeddings for text knowledge and structured numerical context where applicable.",
+  "Store embeddings and metadata in a vector database as the knowledge base.",
+  "Retrieve relevant chunks when a patient or doctor asks a question.",
+  "Build an augmented prompt that combines the query, retrieved context, and ML risk signals.",
+  "Send the prompt to the LLM chatbot and return a grounded mobile-app response.",
 ];
 
-function SystemMap() {
+function ArchitectureDiagram() {
   return (
-    <div className="system-map" aria-label="OncoFollow system architecture map">
+    <div className="system-map" aria-label="RAG and machine learning supported LLM chatbot architecture">
       <div className="map-core">
-        <HeartPulse size={34} />
-        <strong>OncoFollow</strong>
-        <span>continuous oncology follow-up</span>
+        <MessageCircle size={34} />
+        <strong>LLM Chatbot</strong>
+        <span>the main interaction layer in the mobile app</span>
       </div>
       <div className="map-ring" aria-hidden="true" />
       <div className="map-node node-doctor">
-        <Stethoscope size={22} />
-        <strong>Doctor</strong>
-        <span>assigns & reviews</span>
+        <Phone size={22} />
+        <strong>Mobile App</strong>
+        <span>questions, surveys, daily logs</span>
       </div>
       <div className="map-node node-patient">
-        <Users size={22} />
-        <strong>Patient</strong>
-        <span>reports daily context</span>
+        <Database size={22} />
+        <strong>Vector DB</strong>
+        <span>retrieved knowledge chunks</span>
       </div>
       <div className="map-node node-data">
-        <Database size={22} />
-        <strong>Data Store</strong>
-        <span>surveys, labs, trends</span>
+        <Microscope size={22} />
+        <strong>Medical Data</strong>
+        <span>literature, surveys, labs</span>
       </div>
       <div className="map-node node-ml">
         <Activity size={22} />
-        <strong>ML Layer</strong>
-        <span>sensitivity-first risk</span>
+        <strong>ML Model</strong>
+        <span>risk signal context</span>
       </div>
       <div className="map-node node-rag">
         <Brain size={22} />
-        <strong>RAG</strong>
-        <span>grounded support</span>
+        <strong>RAG Layer</strong>
+        <span>retrieval + prompt construction</span>
       </div>
     </div>
   );
@@ -120,7 +120,7 @@ function SystemMap() {
 
 function EvidenceChart() {
   return (
-    <div className="evidence-panel" aria-label="Model validation sensitivity chart">
+    <div className="evidence-panel" aria-label="Machine learning validation sensitivity chart">
       <div className="panel-label">
         <Microscope size={18} />
         Validation summary
@@ -139,7 +139,10 @@ function EvidenceChart() {
         </div>
         <b>88.7%</b>
       </div>
-      <p>Threshold tuning favors catching cancer-related signals during screening support.</p>
+      <p>
+        The machine learning layer is used to enrich chatbot context, not to replace clinical
+        diagnosis or medical judgment.
+      </p>
     </div>
   );
 }
@@ -151,43 +154,46 @@ export default function Home() {
         Skip to content
       </a>
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="OncoFollow home">
+        <a className="brand" href="#home" aria-label="A Mobile App For Oncology Patients home">
           <span>
             <HeartPulse size={21} />
           </span>
-          <strong>OncoFollow</strong>
+          <strong>A Mobile App For Oncology Patients</strong>
         </a>
         <nav className="nav-links" aria-label="Main navigation">
-          <a href="#platform">Platform</a>
-          <a href="#workflow">Workflow</a>
-          <a href="#model">Model</a>
+          <a href="#motivation">Motivation</a>
+          <a href="#chatbot">Chatbot</a>
+          <a href="#rag">RAG</a>
+          <a href="#model">ML Model</a>
         </nav>
       </header>
 
       <main id="main">
         <section className="hero" id="home">
           <div className="hero-copy">
-            <span className="eyebrow">Oncology follow-up platform</span>
-            <h1>Continuous patient context, built for clinical review.</h1>
+            <span className="eyebrow">Graduation project</span>
+            <h1>A Mobile App For Oncology Patients</h1>
             <p>
-              A graduation project that connects a doctor dashboard, patient mobile app,
-              sensitivity-first ML analysis, and a RAG assistant into one follow-up workflow.
+              This project presents a mobile application for oncology follow-up. Its core
+              feature is an LLM chatbot that uses RAG to retrieve grounded medical context and
+              uses machine-learning risk signals from routine lab data to support more
+              contextual answers.
             </p>
             <div className="hero-actions">
-              <a className="primary-action" href="#platform">
-                <Monitor size={18} />
-                Explore platform
+              <a className="primary-action" href="#chatbot">
+                <MessageCircle size={18} />
+                LLM chatbot flow
               </a>
-              <a className="secondary-action" href="#model">
-                <TrendingUp size={18} />
-                View validation
+              <a className="secondary-action" href="#rag">
+                <Search size={18} />
+                RAG architecture
               </a>
             </div>
           </div>
-          <SystemMap />
+          <ArchitectureDiagram />
         </section>
 
-        <section className="metric-strip" aria-label="Project metrics">
+        <section className="metric-strip" aria-label="Machine learning dataset and validation metrics">
           {metrics.map((metric) => (
             <article key={metric.label}>
               <strong>{metric.value}</strong>
@@ -196,13 +202,18 @@ export default function Home() {
           ))}
         </section>
 
-        <section className="section problem-band" id="platform">
+        <section className="section problem-band" id="motivation">
           <div className="section-intro">
-            <span className="eyebrow">Monitoring gap</span>
-            <h2>Designed around the part of oncology care that happens between visits.</h2>
+            <span className="eyebrow">Motivation</span>
+            <h2>Why a mobile oncology follow-up app is needed</h2>
+            <p>
+              The project starts from a practical problem: oncology follow-up does not only
+              happen inside the hospital. A mobile app can keep patient-reported outcomes,
+              daily health changes, and assistant interactions in one continuous workflow.
+            </p>
           </div>
           <div className="signal-list">
-            {careSignals.map((signal) => (
+            {motivationPoints.map((signal) => (
               <article key={signal}>
                 <FileCheck2 size={20} />
                 <span>{signal}</span>
@@ -213,28 +224,38 @@ export default function Home() {
 
         <section className="section module-section">
           <div className="section-intro">
-            <span className="eyebrow">Integrated system</span>
-            <h2>Four surfaces, one clinical follow-up loop.</h2>
+            <span className="eyebrow">Project components</span>
+            <h2>The mobile app is supported by LLM, RAG, and ML layers.</h2>
+            <p>
+              Instead of presenting a generic product page, this site explains the actual
+              graduation project architecture: what the patient uses, how the chatbot works,
+              how retrieval grounds the answer, and how ML contributes extra risk context.
+            </p>
           </div>
           <div className="module-grid">
-            {platformModules.map((module) => (
-              <article className="module-card" key={module.title}>
-                <module.icon size={26} />
-                <span>{module.eyebrow}</span>
-                <h3>{module.title}</h3>
-                <p>{module.text}</p>
+            {projectParts.map((part) => (
+              <article className="module-card" key={part.title}>
+                <part.icon size={26} />
+                <span>{part.eyebrow}</span>
+                <h3>{part.title}</h3>
+                <p>{part.text}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="workflow-band" id="workflow">
+        <section className="workflow-band" id="chatbot">
           <div className="section-intro">
-            <span className="eyebrow">Clinical workflow</span>
-            <h2>From survey assignment to grounded support.</h2>
+            <span className="eyebrow">Core workflow</span>
+            <h2>How the LLM chatbot answers inside the mobile app</h2>
+            <p>
+              The chatbot is the most important part of the system. It does not answer only
+              from the raw user question; it receives retrieved knowledge and ML-supported
+              risk context before generation.
+            </p>
           </div>
           <div className="workflow-rail">
-            {workflow.map((step, index) => (
+            {chatbotFlow.map((step, index) => (
               <article key={step.label}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <strong>{step.label}</strong>
@@ -244,14 +265,34 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="assistant-band" id="rag">
+          <div className="assistant-copy">
+            <span className="eyebrow">RAG architecture</span>
+            <h2>Retrieval turns the chatbot from generic LLM output into grounded support.</h2>
+            <p>
+              The RAG layer organizes medical literature, project context, patient follow-up
+              data, and ML outputs into retrievable knowledge. When the user asks a question,
+              the system retrieves relevant chunks and injects them into the LLM prompt.
+            </p>
+          </div>
+          <div className="assistant-steps" aria-label="RAG architecture steps">
+            {ragSteps.map((step, index) => (
+              <article key={step}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <p>{step}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="section model-section" id="model">
           <div className="model-copy">
-            <span className="eyebrow">ML-based risk analysis</span>
-            <h2>Routine lab values become a sensitivity-first signal layer.</h2>
+            <span className="eyebrow">Machine learning support</span>
+            <h2>Routine lab values become extra context for the LLM chatbot.</h2>
             <p>
               CBC and biochemistry markers, including engineered ratios such as NLR, NMR,
-              PLR, and AGR, support risk-oriented monitoring without replacing clinical
-              judgment.
+              PLR, and AGR, are processed by the ML layer. The resulting risk signal is then
+              used as one more structured input while constructing the chatbot prompt.
             </p>
             <div className="fact-list">
               {modelFacts.map((fact) => (
@@ -265,29 +306,31 @@ export default function Home() {
           <EvidenceChart />
         </section>
 
-        <section className="assistant-band">
-          <div className="assistant-copy">
-            <span className="eyebrow">RAG assistant</span>
-            <h2>Not a generic chatbot. A grounded support layer.</h2>
+        <section className="section closing-section">
+          <div className="section-intro">
+            <span className="eyebrow">Final system</span>
+            <h2>The result is a patient-facing mobile app with an oncology-focused assistant.</h2>
             <p>
-              The assistant retrieves verified knowledge, adds project and model context,
-              then produces informational guidance that stays subordinate to clinical review.
+              The final application combines daily patient follow-up, survey collection, a
+              RAG-supported LLM chatbot, and ML-based laboratory risk analysis. The goal is
+              not to replace doctors, but to make oncology follow-up data easier to collect,
+              organize, and explain during the period between clinical visits.
             </p>
           </div>
-          <div className="assistant-steps" aria-label="Assistant response flow">
-            {assistantSteps.map((step, index) => (
-              <article key={step}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{step}</p>
-              </article>
-            ))}
+          <div className="closing-note">
+            <Sparkles size={22} />
+            <strong>Main emphasis:</strong>
+            <span>
+              the LLM chatbot is the central feature; RAG grounds its answers, and machine
+              learning adds patient-specific risk context.
+            </span>
           </div>
         </section>
 
         <footer>
           <div>
-            <strong>OncoFollow</strong>
-            <span>Patient App · Doctor Dashboard · ML Analysis · RAG Assistant</span>
+            <strong>A Mobile App For Oncology Patients</strong>
+            <span>Mobile App · LLM Chatbot · RAG Architecture · ML Risk Signals</span>
           </div>
           <p>
             Hacettepe University · Department of Computer Engineering · Advisor: Prof. Dr.

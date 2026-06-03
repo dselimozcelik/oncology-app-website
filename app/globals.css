@@ -673,6 +673,69 @@ h3 {
   line-height: 1.5;
 }
 
+.team-section {
+  background: var(--surface);
+}
+
+.team-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.55fr);
+  gap: 14px;
+}
+
+.team-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 30px);
+  background:
+    repeating-linear-gradient(135deg, rgba(8, 127, 114, 0.045) 0 1px, transparent 1px 16px),
+    var(--surface);
+  box-shadow: 0 12px 32px rgba(20, 32, 29, 0.06);
+}
+
+.team-card svg {
+  color: var(--teal);
+}
+
+.team-card > span {
+  display: block;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.team-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.team-list strong,
+.advisor-card strong {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink-strong);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.advisor-card strong {
+  margin-top: 18px;
+}
+
+.advisor-card p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
 .assistant-band {
   display: grid;
   grid-template-columns: minmax(0, 0.72fr) minmax(360px, 1fr);
@@ -735,7 +798,8 @@ footer p {
   .hero,
   .problem-band,
   .model-section,
-  .assistant-band {
+  .assistant-band,
+  .team-layout {
     grid-template-columns: 1fr;
   }
 
@@ -831,6 +895,10 @@ footer p {
   .assistant-steps article {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+
+  .team-list {
+    grid-template-columns: 1fr;
   }
 
   footer {

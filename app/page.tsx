@@ -11,6 +11,7 @@ import {
   Phone,
   Search,
   Sparkles,
+  Users,
 } from "lucide-react";
 
 const metrics = [
@@ -78,6 +79,13 @@ const ragSteps = [
   "Retrieve relevant chunks when a patient or doctor asks a question.",
   "Build an augmented prompt that combines the query, retrieved context, and ML risk signals.",
   "Send the prompt to the LLM chatbot and return a grounded mobile-app response.",
+];
+
+const teamMembers = [
+  "Mustafa Furkan Ateş",
+  "Ahmet Şeref Eker",
+  "Selim Özçelik",
+  "Ata Seraç Ersem",
 ];
 
 function ArchitectureDiagram() {
@@ -324,6 +332,30 @@ export default function Home() {
               the LLM chatbot is the central feature; RAG grounds its answers, and machine
               learning adds patient-specific risk context.
             </span>
+          </div>
+        </section>
+
+        <section className="section team-section" id="team">
+          <div className="section-intro">
+            <span className="eyebrow">Team</span>
+            <h2>Project team and advisor</h2>
+          </div>
+          <div className="team-layout">
+            <article className="team-card">
+              <Users size={24} />
+              <span>Team members</span>
+              <div className="team-list">
+                {teamMembers.map((member) => (
+                  <strong key={member}>{member}</strong>
+                ))}
+              </div>
+            </article>
+            <article className="team-card advisor-card">
+              <HeartPulse size={24} />
+              <span>Advisor</span>
+              <strong>Prof. Dr. Pınar Duygulu Şahin</strong>
+              <p>Hacettepe University · Department of Computer Engineering</p>
+            </article>
           </div>
         </section>
 
